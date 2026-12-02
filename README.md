@@ -78,7 +78,15 @@ Raspberry Pi 4가 움직임 감지와 영상 전송을 맡고, PC 서버(FastAPI
 - 실행: `python client.py`
 
 ## 등록자 얼굴 등록
-이 저장소에는 등록자 얼굴 사진과 DB 내용이 없습니다. 인가자는 얼굴 임베딩을 `user` 테이블에 직접 등록해야 합니다.
+`enroll_from_frames.py`로 서버가 저장한 프레임에서 얼굴을 골라 DB에 등록합니다.
+1. `server.py`의 `DEBUG_KEEP_FRAMES`를 `True`로 바꾸고, `debug_frames` 폴더를 비운 뒤 서버를 실행합니다.
+2. 등록할 사람이 혼자 카메라 앞에서 20~30초 움직입니다. 정면은 고개를 조금씩, 측면은 좌우 30~45도로 천천히 돌립니다.
+3. 서버를 끄고(Ctrl+C) 같은 폴더에서 실행합니다.
+   `python enroll_from_frames.py 이름 --tag 영문태그` (정면)
+   `python enroll_from_frames.py 이름 --tag 영문태그 --pose side` (측면)
+4. 후보 목록을 확인하고 `y`를 누르면 `db` 폴더에 사진이 복사되고 DB에 등록됩니다.
+5. 등록이 끝나면 `DEBUG_KEEP_FRAMES`를 `False`로 되돌립니다.
+DB 접속 환경변수는 서버와 같습니다.
 
 ## 주의
 - 이 저장소에는 등록자 얼굴 사진, DB 내용, Discord 웹훅 주소, DB 비밀번호가 포함되어 있지 않습니다.
